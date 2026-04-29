@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script type="text/javascript">
+        var arrayfruits = [];
+        let berhenti = 0;
+
+        while (berhenti != 1){
+            var input = prompt (' masukan nama buah ');
+            arrayfruits.push(input);
+            
+            if (input === 'stop'){
+                berhenti == 1;
+                arrayfruits.pop('stop');
+                break;
+            }
+        }
+
+        console.log(arrayfruits);
+
+    </script>   
+</body>
+</html>

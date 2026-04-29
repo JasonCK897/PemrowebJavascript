@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script type="text/javascript">
+        const electricPokemons = ["pikachu", "raichu", "elekid"];
+        const waterPokemons = ["squirtle", "lapras", "greninja"];
+
+        const myPokemons = ["pikachu", "pikacho", "elekid"];
+
+        for (let i = 0; i < myPokemons.length; i++) {
+            let currentPokemon = myPokemons[i];
+            
+            if (electricPokemons.includes(currentPokemon)) {
+                console.log(currentPokemon + ` adalah Electric type pokemon`);
+            } else if (waterPokemons.includes(currentPokemon)) {
+                console.log(currentPokemon + ' adalah Water type pokemon');
+            } else {
+                console.log(currentPokemon + ` tidak ada dalam data kategori`);
+            }
+        }
+    </script>
+</body>
+</html>

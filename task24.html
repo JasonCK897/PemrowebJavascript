@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script type="text/javascript">
+        let skorUser = 0;
+        let skorComputer = 0;
+
+        for (let i = 0; i < 3; i++) {
+            
+            let pilihanUser = prompt("Ronde " + (i + 1) + "\nMasukkan: batu, gunting, atau kertas");
+
+            let daftarPilihan = ["batu", "gunting", "kertas"];
+            let acak = Math.floor(Math.random() * 3);
+            let pilihanComputer = daftarPilihan[acak];
+
+            let hasil = "";
+
+            if (pilihanUser === pilihanComputer) {
+                hasil = "Draw";
+            } else if (pilihanUser === "batu" && pilihanComputer === "gunting") {
+                hasil = "User Wins";
+                skorUser++;
+            } else if (pilihanUser === "gunting" && pilihanComputer === "kertas") {
+                hasil = "User Wins";
+                skorUser++;
+            } else if (pilihanUser === "kertas" && pilihanComputer === "batu") {
+                hasil = "User Wins";
+                skorUser++;
+            } else {
+                hasil = "Computer Wins";
+                skorComputer++;
+            }
+
+            console.log("User " + pilihanUser + " Vs Computer " + pilihanComputer + " = " + hasil);
+        }
+        console.log("\n");
+        
+        if (skorUser > skorComputer) {
+            console.log("User wins the game !");
+        } else if (skorComputer > skorUser) {
+            console.log("Computer wins the game !");
+        } else {
+            console.log("Game ended in a Draw !");
+        }
+    </script>
+</body>
+</html>

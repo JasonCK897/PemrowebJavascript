@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Carousel Sederhana</title>
+  <style>
+    img {
+      width: 300px;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <img id="carousel" src="" alt="Gambar Carousel">
+
+  <button onclick="mundur()">Mundur</button>
+  <button onclick="maju()">Maju</button>
+
+  <script>
+    const images = [
+      "https://picsum.photos/id/1015/300/200",
+      "https://picsum.photos/id/1016/300/200",
+      "https://picsum.photos/id/1018/300/200"
+    ];
+
+    let index = 0;
+
+    const imgElement = document.getElementById("carousel");
+
+    function updateImage() {
+      imgElement.src = images[index];
+    }
+
+    function maju() {
+      index++;
+      if (index >= images.length) {
+        index = 0;
+      }
+      updateImage();
+    }
+
+    function mundur() {
+      index--;
+      if (index < 0) {
+        index = images.length - 1;
+      }
+      updateImage();
+    }
+
+    updateImage();
+  </script>
+
+</body>
+</html>

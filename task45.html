@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>CAPTCHA Gambar</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    img {
+      width: 60px;
+      height: 60px;
+      margin: 5px;
+    }
+
+    #captchaBox {
+      margin: 20px;
+      font-size: 30px;
+    }
+
+    input, button {
+      padding: 10px;
+      margin: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Login CAPTCHA</h2>
+
+  <div id="captchaBox">
+    <img id="img1">
+    <span id="operator"></span>
+    <img id="img2">
+  </div>
+
+  <input type="number" id="jawaban" placeholder="Masukkan jawaban">
+  <br>
+  <button onclick="cekCaptcha()">Login</button>
+
+  <p id="hasil"></p>
+
+  <script>
+    const images = [
+      "https://dummyimage.com/60x60/000/fff&text=0",
+      "https://dummyimage.com/60x60/000/fff&text=1",
+      "https://dummyimage.com/60x60/000/fff&text=2",
+      "https://dummyimage.com/60x60/000/fff&text=3",
+      "https://dummyimage.com/60x60/000/fff&text=4",
+      "https://dummyimage.com/60x60/000/fff&text=5",
+      "https://dummyimage.com/60x60/000/fff&text=6",
+      "https://dummyimage.com/60x60/000/fff&text=7",
+      "https://dummyimage.com/60x60/000/fff&text=8",
+      "https://dummyimage.com/60x60/000/fff&text=9"
+    ];
+
+    let angka1, angka2, operator, hasilBenar;
+
+    function generateCaptcha() {
+      angka1 = Math.floor(Math.random() * 10);
+      angka2 = Math.floor(Math.random() * 10);
+
+      const ops = ["+", "-"];
+      operator = ops[Math.floor(Math.random() * ops.length)];
+
+      document.getElementById("img1").src = images[angka1];
+      document.getElementById("img2").src = images[angka2];
+      document.getElementById("operator").innerText = operator;
+
+      if (operator === "+") {
+        hasilBenar = angka1 + angka2;
+      } else {
+        hasilBenar = angka1 - angka2;
+      }
+    }
+
+    function cekCaptcha() {
+      const userJawaban = parseInt(document.getElementById("jawaban").value);
+
+      if (userJawaban === hasilBenar) {
+        document.getElementById("hasil").innerText = "CAPTCHA is VALID!";
+      } else {
+        document.getElementById("hasil").innerText = "CAPTCHA is INVALID!";
+      }
+    }
+
+    generateCaptcha();
+  </script>
+
+</body>
+</html>
